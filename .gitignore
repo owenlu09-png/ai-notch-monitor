@@ -30,6 +30,13 @@ DerivedData/
 build/
 *.app
 *.dSYM
+__pycache__/
+
+# Optional local artwork from installed apps
+boringNotch/Assets.xcassets/OpenAIMark.imageset/
+boringNotch/Assets.xcassets/ClaudeMark.imageset/
+boringNotch/Assets.xcassets/GeminiMark.imageset/
+boringNotch/Assets.xcassets/GrokMark.imageset/
 
 # Temporary files
 *.swp

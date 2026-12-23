@@ -5,7 +5,7 @@ import AsyncXPCConnection
 final class XPCHelperClient: NSObject {
     nonisolated static let shared = XPCHelperClient()
     
-    private let serviceName = "theboringteam.boringnotch.BoringNotchXPCHelper"
+    private let serviceName = bundleIdentifier + ".BoringNotchXPCHelper"
     
     private var remoteService: RemoteXPCService<BoringNotchXPCHelperProtocol>?
     private var connection: NSXPCConnection?
@@ -96,6 +96,13 @@ final class XPCHelperClient: NSObject {
     }
     
     // MARK: - Accessibility
+
+    @MainActor func claudeActivity() async throws -> Data? {
+        let service = ensureRemoteService()
+        return try await service.withContinuation { service, continuation in
+            service.claudeActivity { data in continuation.resume(returning: data) }
+        }
+    }
     
     nonisolated func requestAccessibilityAuthorization() {
         Task {

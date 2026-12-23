@@ -43,6 +43,11 @@ struct ContentView: View {
     private let extendedHoverPadding: CGFloat = 30
     private let zeroHeightHoverPadding: CGFloat = 10
 
+    private var isNotchVisible: Bool {
+        vm.notchState == .open || gestureProgress > 0 || coordinator.helloAnimationRunning
+            || coordinator.sneakPeek.show || coordinator.expandingView.show
+    }
+
     private var topCornerRadius: CGFloat {
        ((vm.notchState == .open) && Defaults[.cornerRadiusScaling])
                 ? cornerRadiusInsets.opened.top
@@ -109,7 +114,7 @@ struct ContentView: View {
                             .padding(.horizontal, topCornerRadius)
                     }
                     .shadow(
-                        color: ((vm.notchState == .open || isHovering) && Defaults[.enableShadow])
+                        color: (vm.notchState == .open && Defaults[.enableShadow])
                             ? .black.opacity(0.7) : .clear, radius: Defaults[.cornerRadiusScaling] ? 6 : 4
                     )
                     .padding(
@@ -118,7 +123,8 @@ struct ContentView: View {
                     )
                 
                 mainLayout
-                    .frame(height: vm.notchState == .open ? vm.notchSize.height : nil)
+                    .modifier(NotchVisibility(visible: isNotchVisible))
+                    .frame(height: vm.notchState == .open ? vm.notchSize.height : nil, alignment: .top)
                     .conditionalModifier(true) { view in
                         let openAnimation = Animation.spring(response: 0.42, dampingFraction: 0.8, blendDuration: 0)
                         let closeAnimation = Animation.spring(response: 0.45, dampingFraction: 1.0, blendDuration: 0)
@@ -197,7 +203,7 @@ struct ContentView: View {
                     }
                 if vm.chinHeight > 0 {
                     Rectangle()
-                        .fill(Color.black.opacity(0.01))
+                        .fill(Color.black.opacity(isNotchVisible ? 0.01 : 0))
                         .frame(width: computedChinWidth, height: vm.chinHeight)
                 }
             }
@@ -349,6 +355,12 @@ struct ContentView: View {
                         NotchHomeView(albumArtNamespace: albumArtNamespace)
                     case .shelf:
                         ShelfView()
+                    case .ai:
+                        AIActivityView(openConnections: {
+                            DispatchQueue.main.async {
+                                SettingsWindowController.shared.showWindow(tab: "Connections")
+                            }
+                        })
                     }
                 }
                 .transition(
@@ -527,17 +539,17 @@ struct ContentView: View {
                   !coordinator.sneakPeek.show,
                   Defaults[.openNotchOnHover] else { return }
             
-            hoverTask = Task {
-                try? await Task.sleep(for: .seconds(Defaults[.minimumHoverDuration]))
-                guard !Task.isCancelled else { return }
-                
-                await MainActor.run {
-                    guard self.vm.notchState == .closed,
-                          self.isHovering,
-                          !self.coordinator.sneakPeek.show else { return }
-                    
-                    self.doOpen()
-                }
+            let delay = Defaults[.minimumHoverDuration]
+            guard delay > 0 else {
+                doOpen()
+                return
+            }
+
+            hoverTask = Task { @MainActor in
+                try? await Task.sleep(for: .seconds(delay))
+                guard !Task.isCancelled, vm.notchState == .closed, isHovering,
+                      !coordinator.sneakPeek.show, Defaults[.openNotchOnHover] else { return }
+                doOpen()
             }
         } else {
             hoverTask = Task {

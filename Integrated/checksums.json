@@ -1,0 +1,15 @@
+{
+  "asyncxpcconnection": "ff2051de428c9f5e4d347290aca53f0f723c1f3b358d06a185aee07e8718bdf0",
+  "defaults": "925ae844d8d7284d9b6804d8881d6e2fcbff172246d203a17667d34f48506e5e",
+  "keyboardshortcuts": "dd10018006badcc2c04faae596cac9cea5fb6dca0d7e1eba151393f49fce9d33",
+  "launchatlogin-modern": "0def8df441f33cd2c3e77be7834a3a77afdb87045e1f72d466d36f53ce2943ee",
+  "macrovisionkit": "84ebe605fadac868ee88224a29645527086b178547fde3987bfc411a0a649f95",
+  "swiftui-introspect": "ba527fe6e55f4242a37de5bb03f8f9cf342f4c52d14ab4e591451ab321d9f667",
+  "skylightwindow": {
+    "SkyLightOperator.swift": "130af38f5abe9d64a1f8134fb811a1dc8d98dcf75fbc2214b4714b1abf7864da",
+    "SwiftUI+MoveToSky.swift": "5cc897e7b549847bdcc23cbcf0b769b252b8983bc9d03cce8b595cbdd3370ee1",
+    "SwiftUI+WindowReader.swift": "c1ff8ef2a50d67df1d5628ca4ae2a1b7d66862248537879754c64ec92f75d9ad",
+    "TopmostWindow.swift": "9ff72cb4aac2687c1e839a5c32736bc79466a2e867707de1c772ec7e5677b3fe",
+    "TopmostWindowController.swift": "eeed706af61bb8048ab02439e2d122d20c5a4167a8a82de59d360a8be6a4969d"
+  }
+}
