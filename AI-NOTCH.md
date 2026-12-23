@@ -1,6 +1,8 @@
 # AI Notch Monitor
 
-Open `build/AI Notch Monitor.app`. The ZIP beside it contains the same app. It has its own settings and includes Boring Notch’s music controls, calendar, file shelf, and a combined activity tab for ChatGPT, Codex, Claude Desktop and Claude Code. Quit the standalone preview and any other running copy of Boring Notch to avoid overlapping hover targets.
+AI Notch Monitor adds a shared activity tab for ChatGPT, Codex, Claude Desktop and Claude Code to Boring Notch’s music controls, calendar and file shelf. It keeps its own settings.
+
+On an Apple silicon Mac running macOS 14 or later, [download the ZIP](https://raw.githubusercontent.com/owenlu09-png/ai-notch-monitor/8cfaa3ca0a6368e163ca3836e776b2eadf12530a/AI-Notch-Monitor-1.0.0-arm64.zip), unzip it and move **AI Notch Monitor.app** to Applications. The app is signed locally without Apple notarization, so macOS may block it. If you [build from source](README.md#build-from-source), open `build/AI Notch Monitor.app`. Quit the standalone preview and any other running copy of Boring Notch to avoid overlapping hover targets.
 
 ## First launch
 
@@ -32,7 +34,7 @@ When connected, the helper asks Claude Desktop to expose its Accessibility tree.
 
 ### If Accessibility is already on
 
-After an update, macOS may still show the old build as approved. If **Settings → Connections** keeps showing **Allow Accessibility**, open **System Settings → Privacy & Security → Accessibility**. Select only **AI Notch Monitor** and remove it with **−**. Use **+** to add the current `build/AI Notch Monitor.app` and enable access if you trust it. The original **boringNotch** is a separate app. Open Claude Desktop and check for **Live** in Connections. If needed, quit and reopen AI Notch Monitor.
+After an update, macOS may still show the old build as approved. If **Settings → Connections** keeps showing **Allow Accessibility**, open **System Settings → Privacy & Security → Accessibility**. Select only **AI Notch Monitor** and remove it with **−**. Use **+** to add the copy of **AI Notch Monitor.app** you’re running and enable access if you trust it. The original **boringNotch** is a separate app. Open Claude Desktop and check for **Live** in Connections. If needed, quit and reopen AI Notch Monitor.
 
 ## Local build and preview
 

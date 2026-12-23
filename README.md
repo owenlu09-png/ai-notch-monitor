@@ -3,7 +3,8 @@
   See what’s running in ChatGPT, Codex and Claude from your MacBook notch.
 </p>
 <p align="center">
-  <a href="#get-started"><strong>Get started</strong></a> &nbsp; · &nbsp;
+  <a href="https://raw.githubusercontent.com/owenlu09-png/ai-notch-monitor/8cfaa3ca0a6368e163ca3836e776b2eadf12530a/AI-Notch-Monitor-1.0.0-arm64.zip"><strong>Download for Apple silicon</strong></a> &nbsp; · &nbsp;
+  <a href="#get-started">Setup</a> &nbsp; · &nbsp;
   <a href="#choose-your-layout">Layouts</a> &nbsp; · &nbsp;
   <a href="#privacy-and-permissions">Privacy</a> &nbsp; · &nbsp;
   <a href="AI-NOTCH.md">User guide</a>
@@ -15,17 +16,19 @@ Hover over the notch to check a running task, see how much usage you have left, 
 
 ## Choose your layout
 
-**Usage grid** puts each provider beside a shared activity list. Working chats appear first, with unread completions below. Select a provider to filter the list.
+**Usage grid** puts usage beside a shared activity list. In the example above, Codex is fixing the sidebar and Claude Code is reviewing a pull request. Two finished replies are waiting below. Select a provider to filter the list.
 
-**Side by side** groups each app’s limits and conversations in its own column. Select a heading to see details, then choose **All chats** to go back.
+**Side by side** puts each provider’s conversations below its usage bar. Select a heading to see details, then choose **All chats** to go back.
 
 <p align="center"><img src="docs/side-by-side.png" width="790" alt="The same four example conversations grouped under ChatGPT and Claude"></p>
 
-The previews use sample chats and usage figures. Open **Settings → AI Activity** to switch layouts and drag providers into your preferred order. Only connected apps appear. If you use one provider, it fills the panel.
+Both previews use sample chats and usage figures. Open **Settings → AI Activity** to switch layouts and drag providers into your preferred order. Only connected apps appear. If you use one provider, it fills the panel.
 
 ## Get started
 
-1. [Build the app](#build-from-source) on a Mac running macOS 14 or later. Quit other notch apps to avoid overlapping hover areas.
+Requires **macOS 14 or later**. The [Apple silicon ZIP](https://raw.githubusercontent.com/owenlu09-png/ai-notch-monitor/8cfaa3ca0a6368e163ca3836e776b2eadf12530a/AI-Notch-Monitor-1.0.0-arm64.zip) is signed locally without Apple notarization. macOS may block the first launch. You can also [build from source](#build-from-source).
+
+1. Unzip the download and move **AI Notch Monitor.app** to Applications. Quit other notch apps to avoid overlapping hover areas.
 2. Open **AI Notch Monitor** and choose **Settings → Connections**. Connect the sources you want. In the folder picker, press **⌘⇧G** to enter a path.
 3. Hover over the notch and select the sparkles tab. Click a chat to return to it.
 
@@ -48,7 +51,7 @@ See the [user guide](AI-NOTCH.md) for account handling, usage calculations, perm
 
 ## Build from source
 
-Use Python 3.9 or newer and recent Apple Command Line Tools or Xcode. The first build downloads pinned dependencies. Tested on Apple silicon with Swift 6.3.3 and the macOS 26.5 SDK.
+Use Python 3.9 or newer and recent Apple Command Line Tools or Xcode. The first build downloads pinned dependencies. Tested on Apple silicon with Swift 6.3.3.
 
 ```sh
 git clone https://github.com/owenlu09-png/ai-notch-monitor.git
